@@ -170,21 +170,61 @@ input[type="text"] {
 
 /* Print Specifics */
 @media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
     body {
         background: none;
         padding: 0;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        /* Prevent spillover */
     }
 
     .page {
         width: 100%;
         height: 100%;
+        /* Force height match */
         box-shadow: none;
         margin: 0;
-        padding: 20mm;
-        /* Ensure padding remains in print */
+        padding: 15mm;
+        /* Reduce padding slightly for safety */
+        border: none;
+        position: static;
+        /* Remove relative positioning */
     }
 
-    /* Hide scrollbars just in case */
+    /* Reduce spacers for print to fit */
+    .spacer-small {
+        height: 10px;
+    }
+
+    .spacer-large {
+        height: 20px;
+    }
+
+    .spacer-xlarge {
+        height: 40px;
+    }
+
+    .spacer-xxlarge {
+        height: 60px;
+    }
+
+    header {
+        margin-bottom: 20px;
+        /* Reduce header margin */
+    }
+
+    .document-title {
+        margin-bottom: 20px;
+    }
+
+    /* Ensure no scrollbars */
     ::-webkit-scrollbar {
         display: none;
     }
